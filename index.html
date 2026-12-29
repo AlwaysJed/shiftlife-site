@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>ShiftLife Support</title>
+<meta name="description" content="A calendar for people who work rotating, overnight or irregular shifts. Set up your rotation once and see the year ahead. Free for iPhone.">
+<meta name="apple-itunes-app" content="app-id=6846377037">
+<link rel="icon" href="img/icon.png">
+<title>ShiftLife: a calendar for shift workers</title>
 <style>
 :root { color-scheme: light dark; --bg:#F7F8FA; --fg:#202938; --muted:#667385; --accent:#526CC9;
   --card:#FFFFFF; --border:#E4E8EE; --warn-bg:#FFF1D6; --warn-fg:#5A3E00; }
@@ -26,23 +28,107 @@ h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
 blockquote { margin:0 0 1rem; padding:.75rem 1rem; border-left:4px solid var(--border); color:var(--muted); }
 li { margin: .25rem 0; }
 footer { color: var(--muted); font-size: .9rem; margin-top: 2rem; }
+main.wide { max-width: 64rem; }
+:root { --on-accent:#FFFFFF; }
+@media (prefers-color-scheme: dark) { :root { --on-accent:#141B2C; } }
+.hero { display:grid; grid-template-columns: minmax(0,1fr) 18rem; gap:3rem; align-items:center; margin:1rem 0 4rem; }
+.hero .icon { width:72px; height:72px; border-radius:16px; display:block; margin-bottom:1.25rem; }
+.hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.2rem); line-height:1.08; letter-spacing:-.02em; margin:0 0 1rem; text-wrap:balance; }
+.hero p { max-width: 34rem; margin:0 0 1.5rem; font-size:1.12rem; }
+.get { display:inline-block; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none;
+  padding:.85rem 1.4rem; border-radius:14px; }
+.get:focus-visible, a:focus-visible { outline:3px solid var(--fg); outline-offset:3px; }
+.hero .fine { color:var(--muted); font-size:.95rem; margin:1rem 0 0; }
+.shot { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:28px; }
+.home h2 { font-size:1.6rem; line-height:1.25; letter-spacing:-.01em; margin:0 0 .5rem; text-wrap:balance; }
+.home h3 { font-size:1.1rem; margin:1.5rem 0 .25rem; }
+.home section { margin:0 0 4rem; }
+.home section > p { max-width: 40rem; margin:0 0 1.25rem; }
+.rotations { list-style:none; margin:0; padding:0; display:grid; gap:1rem; }
+.rotations li { display:grid; grid-template-columns: 9rem minmax(0,1fr); gap:1rem; align-items:center; margin:0; }
+.days { display:grid; grid-template-columns: repeat(14, minmax(0,1fr)); gap:4px; }
+.days i { height:1.9rem; border-radius:8px; border:1px solid var(--muted); opacity:.45; }
+.days i.on { background:var(--accent); border-color:transparent; opacity:1; }
+.home section > p.key { color:var(--muted); font-size:.95rem; margin:1.25rem 0 0; }
+.pair { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:3rem; }
+.pair .shot { max-width:18rem; margin-top:1.5rem; }
+.plans { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:2rem; }
+.plans h3 { margin-top:0; }
+.plans p { margin:0; }
+#support { scroll-margin-top:1rem; max-width:46rem; }
+@media (max-width: 46rem) {
+  .hero { grid-template-columns: minmax(0,1fr); gap:2rem; margin-bottom:3rem; }
+  .hero .shot, .pair .shot { max-width:16rem; }
+  .pair, .plans { grid-template-columns: minmax(0,1fr); gap:2.5rem; }
+  .plans { gap:1.5rem; }
+  .rotations li { grid-template-columns: minmax(0,1fr); gap:.35rem; }
+  .home section { margin-bottom:3rem; }
+}
 </style>
 </head>
 <body>
-<main>
+<main class="wide">
 <header class="site"><a class="brand" href="index.html">ShiftLife</a>
-<nav><a href="index.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<nav><a href="index.html#support">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
 
-<article class="card">
-<h1>ShiftLife Support</h1>
+<div class="home">
+<div class="hero">
+<div>
+<img class="icon" src="img/icon.png" width="72" height="72" alt="">
+<h1>Plan your life around your shifts</h1>
+<p>ShiftLife is a calendar for people who work rotating, overnight or irregular shifts. Set up your rotation once and see the year ahead.</p>
+<a class="get" href="https://apps.apple.com/us/app/id6846377037">Get ShiftLife on the App Store</a>
+<p class="fine">Free for iPhone, iOS 15 or later. Available in the United States, for people aged 18 or older.</p>
+</div>
+<img class="shot" src="img/calendar.jpg" width="600" height="1220" alt="ShiftLife's month view, with morning shifts and days off filled in for a 4 on, 4 off rotation.">
+</div>
+
+<section>
+<h2>Your rotation, filled in for you</h2>
+<p>Pick a common pattern or build your own cycle. You can change a single day, skip it or swap the times without touching the rest.</p>
+<ul class="rotations">
+<li><span>4 on, 4 off</span><span class="days" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+<li><span>3 on, 3 off</span><span class="days" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i></span></li>
+<li><span>2-2-3</span><span class="days" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></li>
+<li><span>Week on, week off</span><span class="days" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li>
+</ul>
+<p class="key">Two weeks of each pattern. Filled days are shifts.</p>
+</section>
+
+<section class="pair">
+<div>
+<h2>See what’s next</h2>
+<p>Your next shift, with a countdown, is the first thing you see. Look further with the month, week, day and agenda views. Overnight shifts and clock changes are handled for you.</p>
+<img class="shot" src="img/home.jpg" width="600" height="1220" alt="ShiftLife's home screen, showing a 7 AM to 7 PM shift with 8 hours left, the week ahead and tasks.">
+</div>
+<div>
+<h2>Fit the rest of life in</h2>
+<p>Add tasks with a due date and how long they take. “Find time for this” suggests free slots between your shifts, with a rest gap you choose.</p>
+<img class="shot" src="img/tasks.jpg" width="600" height="1220" alt="ShiftLife's task list, with due dates, planned times and how long each task takes.">
+</div>
+</section>
+
+<section>
+<h2>Free to use, with optional plans</h2>
+<p>AI features are off until you turn them on, and nothing is added to your calendar until you confirm it.</p>
+<div class="plans">
+<div><h3>Free</h3><p>The calendar, rotations, tasks and reminders work offline, with no account. A free account lets you use your calendar on more than one device and scan one roster.</p></div>
+<div><h3>ShiftLife Pro</h3><p>Scan rosters from a photo, and let Plan my week suggest times for flexible tasks around your shifts.</p></div>
+<div><h3>ShiftLife Family</h3><p>Share when you’re busy with up to 3 others. You choose exactly what each person sees, and nobody can see your calendar.</p></div>
+</div>
+<p class="key">Pro and Family are auto-renewing subscriptions, monthly or yearly. Prices are shown in the app before you buy.</p>
+</section>
+
+<section id="support" class="card">
+<h2>ShiftLife Support</h2>
 <p><strong>Contact:</strong> <a href="mailto:support@getshiftlife.com">support@getshiftlife.com</a> · We usually reply within a week.</p>
-<h2>About ShiftLife</h2>
-<p>ShiftLife is a calendar and planner for people who work rotating, overnight or irregular shifts. Your calendar works on your phone without an account; an account adds backup, use on more than one device, optional AI features and household sharing. ShiftLife is for people aged 18 or older.</p>
-<h2>Common questions</h2>
+<h3>Common questions</h3>
 <ul><li><strong>Delete my account:</strong> in the app, Profile → your account (Account) → Delete account. This deletes your account and its data from our servers. It does not cancel a subscription bought through the App Store or Google Play; cancel that in your device's subscription settings.</li><li><strong>Get a copy of my data:</strong> Profile → your account (Account) → Download my data, or Profile → Privacy → Download or delete my data.</li><li><strong>Cancel or change a subscription:</strong> subscriptions are managed by the App Store or Google Play. On iPhone: Settings → your name → Subscriptions. Refunds are handled by the store.</li><li><strong>Restore a purchase on a new phone:</strong> sign in, then Profile → Subscription → Restore purchases.</li><li><strong>Turn AI off:</strong> Profile → AI and planning → AI features. AI is off unless you turn it on, and nothing AI suggests changes your calendar until you confirm it.</li><li><strong>Times look wrong after travel or a clock change:</strong> ShiftLife stores each shift with its time zone and shows it in your phone's current zone; shifts on a clock-change day are marked.</li></ul>
-<h2>Policies</h2>
+<h3>Policies</h3>
 <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
-</article>
+</section>
+</div>
+
 <footer>ShiftLife</footer>
 </main>
 </body>
